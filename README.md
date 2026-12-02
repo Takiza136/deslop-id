@@ -2,11 +2,11 @@
 
 **Agent Skill, CLI Detector, dan Web Playground untuk membersihkan gaya tulisan AI (*"AI slop"*) khusus Bahasa Indonesia.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-deslop--id.vercel.app-111111?style=flat-square&logo=vercel)](https://deslop-id.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-deslop--id--three.vercel.app-111111?style=flat-square&logo=vercel)](https://deslop-id-three.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-525252?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/CLI-Node.js_Zero_Deps-2D6A4F?style=flat-square)](scripts/check-slop.mjs)
 
-> **Coba langsung di browser (tanpa install & tanpa API key):** **[https://deslop-id.vercel.app](https://deslop-id.vercel.app)**
+> **Coba langsung di browser (tanpa install & tanpa API key):** **[https://deslop-id-three.vercel.app](https://deslop-id-three.vercel.app)**
 
 Sebagian besar *skill* pembersih tulisan AI di GitHub fokus pada pola bahasa Inggris (*"delve"*, *"tapestry"*, *"pivotal"*). Padahal ciri khas tulisan AI **Bahasa Indonesia** punya pola tersendiri — mulai dari pembuka *"Di era digital saat ini..."*, pola terjemahan *"Bukan hanya X, tetapi juga Y"*, *buzzword* berulang (*krusial*, *komprehensif*, *holistik*), hingga klaim akademik tanpa sitasi.
 
