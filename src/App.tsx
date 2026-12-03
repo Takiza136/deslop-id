@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Undo2 } from 'lucide-react';
 import rulesetJson from '../rules/patterns.json';
 import { analyzeText, getScoreLabel } from '../lib/detector.mjs';
 import type { AnalysisResult, DocMode, LintIssue, Ruleset } from './types';
@@ -50,6 +51,8 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [activeIssueIndex, setActiveIssueIndex] = useState<number | null>(null);
   const [ignoredKeys, setIgnoredKeys] = useState<string[]>([]);
+  const [history, setHistory] = useState<string[]>([]);
+  const [copiedText, setCopiedText] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
   );
@@ -97,6 +100,53 @@ export function App() {
 
   const currentModeMeta = getModeMeta(mode);
 
+  const pushHistory = useCallback((snapshot: string) => {
+    setHistory((prev) => [...prev.slice(-29), snapshot]);
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    setHistory((prev) => {
+      if (prev.length === 0) return prev;
+      const last = prev[prev.length - 1];
+      setText(last);
+      setActiveIssueIndex(null);
+      return prev.slice(0, -1);
+    });
+  }, []);
+
+  // Shortcut Ctrl+Z / Cmd+Z saat berada di tab Pratinjau
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'INPUT' ||
+        target?.isContentEditable;
+      if (isEditable) return;
+
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+        if (history.length > 0) {
+          e.preventDefault();
+          handleUndo();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [history.length, handleUndo]);
+
+  const handleCopyText = async () => {
+    if (!text.trim()) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedText(true);
+      setTimeout(() => setCopiedText(false), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   const handleModeChange = (nextMode: DocMode) => {
     const prevMeta = getModeMeta(mode);
     const nextMeta = getModeMeta(nextMode);
@@ -110,6 +160,7 @@ export function App() {
 
     if (wasUsingPreset) {
       setText(nextMeta.beforeSample);
+      setHistory([]);
     }
   };
 
@@ -119,6 +170,7 @@ export function App() {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
+        if (text.trim()) pushHistory(text);
         setText(reader.result);
         setSelectedCategory(null);
         setActiveIssueIndex(null);
@@ -139,6 +191,7 @@ export function App() {
 
   const handleRemoveIssue = (issue: LintIssue) => {
     if (typeof issue.start !== 'number' || typeof issue.end !== 'number') return;
+    pushHistory(text);
     const updated = removePhraseCleanly(text, issue.start, issue.end);
     setText(updated);
     setActiveIssueIndex(null);
@@ -188,9 +241,36 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-[13px] text-neutral-500 dark:text-neutral-400">
+            {history.length > 0 && (
+              <button
+                type="button"
+                onClick={handleUndo}
+                title="Urungkan perubahan terakhir (Ctrl+Z)"
+                className="inline-flex items-center gap-1 font-medium text-neutral-800 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer"
+              >
+                <Undo2 className="h-3.5 w-3.5" />
+                <span>Urungkan</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleCopyText}
+              disabled={!text.trim()}
+              className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
+            >
+              {copiedText ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-emerald-600 dark:text-emerald-400">Tersalin</span>
+                </>
+              ) : (
+                <span>Salin teks</span>
+              )}
+            </button>
             <button
               type="button"
               onClick={() => {
+                if (text !== currentModeMeta.beforeSample && text.trim()) pushHistory(text);
                 setText(currentModeMeta.beforeSample);
                 setSelectedCategory(null);
                 setActiveIssueIndex(null);
@@ -203,6 +283,7 @@ export function App() {
             <button
               type="button"
               onClick={() => {
+                if (text !== currentModeMeta.afterSample && text.trim()) pushHistory(text);
                 setText(currentModeMeta.afterSample);
                 setSelectedCategory(null);
                 setActiveIssueIndex(null);
@@ -229,6 +310,7 @@ export function App() {
             <button
               type="button"
               onClick={() => {
+                if (text.trim()) pushHistory(text);
                 setText('');
                 setViewTab('edit');
                 setSelectedCategory(null);
