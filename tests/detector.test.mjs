@@ -110,3 +110,29 @@ test('formatMarkdownReport menghasilkan ringkasan Markdown yang valid', () => {
   assert.ok(report.includes('# Laporan Audit `deslop-id`'));
   assert.ok(report.includes('## Daftar Temuan'));
 });
+
+test('menghasilkan saran Quick Replace kontekstual (pleonasme, awalan, kapitalisasi)', () => {
+  const acad = analyzeText(
+    'Petani bekerja keras agar supaya para petani-petani bisa memantau hasil secara komprehensif.',
+    ruleset,
+    { mode: 'akademik' }
+  );
+
+  const agar = acad.issues.find((i) => i.matchedText === 'agar supaya');
+  assert.deepEqual(agar?.replacements, ['agar', 'supaya']);
+
+  const para = acad.issues.find((i) => i.matchedText === 'para petani-petani');
+  assert.deepEqual(para?.replacements, ['para petani']);
+
+  const komp = acad.issues.find((i) => i.matchedText === 'secara komprehensif');
+  assert.deepEqual(komp?.replacements, ['secara menyeluruh', 'secara lengkap']);
+
+  const santai = analyzeText('Oleh karena itu, Anda perlu mencoba cara ini.', ruleset, {
+    mode: 'santai',
+  });
+  const konektor = santai.issues.find((i) => i.id === 'trans-oleh-karena-itu-santai');
+  assert.equal(konektor?.replacements[0], 'Jadi');
+
+  const anda = santai.issues.find((i) => i.id === 'trans-anda-santai');
+  assert.equal(anda?.replacements[0], 'Kamu');
+});

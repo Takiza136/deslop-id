@@ -77,7 +77,8 @@
       "severity": "low",
       "modes": ["artikel", "santai"],
       "reason": "Terasa kaku dan klise untuk artikel modern atau tulisan santai.",
-      "suggestion": "Gunakan keterangan waktu spesifik (mis. 'sejak 2024', 'belakangan ini') atau hapus saja."
+      "suggestion": "Gunakan keterangan waktu spesifik (mis. 'sejak 2024', 'belakangan ini') atau hapus saja.",
+      "replacements": ["belakangan ini", "saat ini"]
     },
     {
       "id": "open-pernahkah-membayangkan",
@@ -104,7 +105,8 @@
       "severity": "medium",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Kata sifat favorit AI (terjemahan 'crucial') yang sering muncul berulang.",
-      "suggestion": "Jelaskan dampak konkretnya, atau ganti dengan 'penting', 'menentukan', atau 'utama'."
+      "suggestion": "Jelaskan dampak konkretnya, atau ganti dengan 'penting', 'menentukan', atau 'utama'.",
+      "replacements": ["penting", "utama", "menentukan"]
     },
     {
       "id": "buzz-komprehensif",
@@ -113,7 +115,8 @@
       "severity": "medium",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Buzzword AI (terjemahan 'comprehensive') yang terdengar berlebihan.",
-      "suggestion": "Ganti dengan 'menyeluruh', 'lengkap', atau sebutkan cakupan spesifiknya."
+      "suggestion": "Ganti dengan 'menyeluruh', 'lengkap', atau sebutkan cakupan spesifiknya.",
+      "replacements": ["menyeluruh", "lengkap"]
     },
     {
       "id": "buzz-holistik",
@@ -122,7 +125,8 @@
       "severity": "medium",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Kata klise AI (terjemahan 'holistic') yang jarang dipakai secara alami.",
-      "suggestion": "Sebutkan aspek apa saja yang dilibatkan secara eksplisit."
+      "suggestion": "Sebutkan aspek apa saja yang dilibatkan secara eksplisit.",
+      "replacements": ["menyeluruh", "terpadu"]
     },
     {
       "id": "buzz-transformatif",
@@ -140,7 +144,8 @@
       "severity": "high",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Terjemahan harfiah dari 'plays a crucial/vital role' yang sangat khas AI.",
-      "suggestion": "Gunakan kata kerja langsung: jelaskan apa yang sebenarnya dilakukan subjek tersebut."
+      "suggestion": "Gunakan kata kerja langsung: jelaskan apa yang sebenarnya dilakukan subjek tersebut.",
+      "replacements": ["berperan penting", "berpengaruh besar"]
     },
     {
       "id": "buzz-menjadi-kunci-utama",
@@ -149,7 +154,8 @@
       "severity": "medium",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Metafora generik favorit LLM untuk membesar-besarkan topik.",
-      "suggestion": "Ganti dengan penjelasan sebab-akibat yang lebih spesifik."
+      "suggestion": "Ganti dengan penjelasan sebab-akibat yang lebih spesifik.",
+      "replacements": ["menjadi faktor utama", "menjadi dasar"]
     },
     {
       "id": "buzz-esensial-vital",
@@ -158,7 +164,8 @@
       "severity": "low",
       "modes": ["artikel", "santai"],
       "reason": "Kata serapan bergaya terjemahan yang sering membuat teks terasa kaku.",
-      "suggestion": "Ganti dengan 'pokok', 'mendasar', atau 'dibutuhkan'."
+      "suggestion": "Ganti dengan 'pokok', 'mendasar', atau 'dibutuhkan'.",
+      "replacements": ["pokok", "mendasar", "penting"]
     },
     {
       "id": "buzz-mengoptimalkan-memaksimalkan",
@@ -221,7 +228,8 @@
       "severity": "medium",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Sering menjadi terjemahan dari 'At the end of the day' / 'Ultimately'.",
-      "suggestion": "Hapus atau ganti dengan simpulan langsung tanpa pengantar."
+      "suggestion": "Hapus atau ganti dengan simpulan langsung tanpa pengantar.",
+      "replacements": ["akhirnya", "singkatnya"]
     },
     {
       "id": "trans-hal-ini-menunjukkan",
@@ -230,7 +238,8 @@
       "severity": "medium",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Frasa penjelas yang sering diulang AI di akhir setiap paragraf ('This highlights/underscores that...').",
-      "suggestion": "Gunakan subjek spesifik (mis. 'Hasil pengujian membuktikan...') agar tidak kabur."
+      "suggestion": "Gunakan subjek spesifik (mis. 'Hasil pengujian membuktikan...') agar tidak kabur.",
+      "replacements": ["temuan ini menunjukkan bahwa", "hasil ini memperlihatkan bahwa"]
     },
     {
       "id": "trans-menggarisbawahi-pentingnya",
@@ -239,7 +248,8 @@
       "severity": "high",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Terjemahan langsung dari 'underscores/highlights the importance of' — sangat sering dihasilkan LLM.",
-      "suggestion": "Ganti dengan kata kerja sederhana seperti 'memperlihatkan perlunya' atau tulis alasannya langsung."
+      "suggestion": "Ganti dengan kata kerja sederhana seperti 'memperlihatkan perlunya' atau tulis alasannya langsung.",
+      "replacements": ["menunjukkan perlunya", "memperlihatkan pentingnya"]
     },
     {
       "id": "trans-penting-untuk-dicatat",
@@ -275,7 +285,8 @@
       "severity": "medium",
       "modes": ["santai"],
       "reason": "Konektor formal bergaya buku teks yang terasa kaku di tulisan santai.",
-      "suggestion": "Ganti dengan kata sambung natural seperti 'jadi', 'makanya', 'selain itu', atau pisah jadi kalimat pendek."
+      "suggestion": "Ganti dengan kata sambung natural seperti 'jadi', 'makanya', 'selain itu', atau pisah jadi kalimat pendek.",
+      "replacements": ["jadi", "makanya", "selain itu"]
     },
     {
       "id": "trans-anda-santai",
@@ -284,7 +295,8 @@
       "severity": "low",
       "modes": ["santai"],
       "reason": "Kata ganti 'Anda' sering terasa seperti terjemahan kaku dari 'you' di tulisan santai.",
-      "suggestion": "Gunakan 'kamu', 'kalian', atau susun kalimat tanpa menyebut kata ganti secara kaku."
+      "suggestion": "Gunakan 'kamu', 'kalian', atau susun kalimat tanpa menyebut kata ganti secara kaku.",
+      "replacements": ["kamu", "kalian"]
     },
     {
       "id": "struct-rule-of-three-adj",
@@ -329,7 +341,8 @@
       "severity": "high",
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Pengulangan makna (pleonasme) yang sering muncul di penutup hasil AI.",
-      "suggestion": "Pilih salah satu, atau langsung tuliskan temuan inti."
+      "suggestion": "Pilih salah satu, atau langsung tuliskan temuan inti.",
+      "replacements": ["dapat disimpulkan", "kesimpulannya,"]
     },
     {
       "id": "close-masa-depan-cerah",
@@ -392,7 +405,8 @@
       "severity": "medium",
       "modes": ["akademik"],
       "reason": "Sering merupakan terjemahan kaku dari 'where'/'which' dalam bahasa Inggris, tidak baku jika bukan menunjuk tempat.",
-      "suggestion": "Jika bukan merujuk lokasi, ganti dengan 'yang', 'ketika', 'dengan', atau pecah menjadi dua kalimat."
+      "suggestion": "Jika bukan merujuk lokasi, ganti dengan 'yang', 'ketika', 'dengan', atau pecah menjadi dua kalimat.",
+      "replacements": ["yang", "ketika", "dengan"]
     },
     {
       "id": "acad-ganti-orang-pertama",

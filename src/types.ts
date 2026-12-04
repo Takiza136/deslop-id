@@ -15,6 +15,7 @@ export interface PatternRule {
   modes: DocMode[];
   reason: string;
   suggestion: string;
+  replacements?: string[];
 }
 
 export interface Ruleset {
@@ -35,6 +36,7 @@ export interface LintIssue {
   end: number | null;
   reason: string;
   suggestion: string;
+  replacements: string[];
   isStructural: boolean;
 }
 

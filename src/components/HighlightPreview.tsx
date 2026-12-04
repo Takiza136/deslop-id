@@ -10,6 +10,7 @@ interface HighlightPreviewProps {
   activeIssueIndex: number | null;
   onSelectIssue: (index: number | null) => void;
   onRemoveIssue: (issue: LintIssue) => void;
+  onReplaceIssue: (issue: LintIssue, replacement: string) => void;
   onIgnoreIssue: (issue: LintIssue) => void;
 }
 
@@ -27,6 +28,7 @@ export function HighlightPreview({
   activeIssueIndex,
   onSelectIssue,
   onRemoveIssue,
+  onReplaceIssue,
   onIgnoreIssue,
 }: HighlightPreviewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -246,6 +248,26 @@ export function HighlightPreview({
             <span className="font-medium text-neutral-950 dark:text-white">Saran: </span>
             {activeIssue.suggestion}
           </p>
+
+          {activeIssue.replacements && activeIssue.replacements.length > 0 && (
+            <div className="mt-3">
+              <p className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500">
+                Ganti cepat
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {activeIssue.replacements.map((rep) => (
+                  <button
+                    key={rep}
+                    type="button"
+                    onClick={() => onReplaceIssue(activeIssue, rep)}
+                    className="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 px-2.5 py-1 text-[12.5px] font-medium text-neutral-900 dark:text-neutral-100 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-neutral-950 transition-colors cursor-pointer"
+                  >
+                    {rep}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mt-3 flex items-center gap-2">
             <button

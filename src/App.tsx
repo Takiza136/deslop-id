@@ -197,6 +197,14 @@ export function App() {
     setActiveIssueIndex(null);
   };
 
+  const handleReplaceIssue = (issue: LintIssue, replacement: string) => {
+    if (typeof issue.start !== 'number' || typeof issue.end !== 'number') return;
+    pushHistory(text);
+    const updated = text.slice(0, issue.start) + replacement + text.slice(issue.end);
+    setText(updated);
+    setActiveIssueIndex(null);
+  };
+
   const handleIgnoreIssue = (issue: LintIssue) => {
     const key = makeIgnoreKey(issue);
     setIgnoredKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
@@ -365,6 +373,7 @@ export function App() {
                   activeIssueIndex={activeIssueIndex}
                   onSelectIssue={setActiveIssueIndex}
                   onRemoveIssue={handleRemoveIssue}
+                  onReplaceIssue={handleReplaceIssue}
                   onIgnoreIssue={handleIgnoreIssue}
                 />
               )}
