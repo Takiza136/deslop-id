@@ -136,3 +136,40 @@ test('menghasilkan saran Quick Replace kontekstual (pleonasme, awalan, kapitalis
   const anda = santai.issues.find((i) => i.id === 'trans-anda-santai');
   assert.equal(anda?.replacements[0], 'Kamu');
 });
+
+test('mendeteksi 12 pola AI slop baru beserta saran Quick Replace dinamisnya', () => {
+  const sample = [
+    'Seiring berjalannya waktu, topik ini menjadi sorotan utama dan tak kalah penting.',
+    'Tidak hanya itu, perlu diketahui bahwa kegagalan disebabkan oleh fakta bahwa sensor kotor.',
+    'Penelitian ini bertujuan untuk dapat menguji berbagai macam varietas dalam rangka untuk akurasi.',
+    'Demikianlah pembahasan yang dapat dikatakan bahwa hasilnya sesuai target.',
+  ].join('\n');
+
+  const res = analyzeText(sample, ruleset, { mode: 'akademik' });
+  assert.equal(ruleset.patterns.length, 54);
+
+  const ids = res.issues.map((i) => i.id);
+  for (const expectedId of [
+    'open-seiring-berjalannya-waktu',
+    'buzz-menjadi-sorotan',
+    'buzz-tak-kalah-penting',
+    'open-tidak-hanya-itu',
+    'trans-perlu-diketahui',
+    'trans-fakta-bahwa',
+    'acad-dalam-rangka-untuk',
+    'acad-berbagai-macam',
+    'close-demikianlah-penutup',
+    'trans-dapat-dikatakan',
+  ]) {
+    assert.ok(ids.includes(expectedId), `Pola baru tidak terdeteksi: ${expectedId}`);
+  }
+
+  const fakta = res.issues.find((i) => i.id === 'trans-fakta-bahwa');
+  assert.deepEqual(fakta?.replacements, ['karena']);
+
+  const bertujuan = res.issues.find((i) => i.matchedText === 'bertujuan untuk dapat');
+  assert.deepEqual(bertujuan?.replacements, ['bertujuan untuk']);
+
+  const dalamRangka = res.issues.find((i) => i.matchedText === 'dalam rangka untuk');
+  assert.deepEqual(dalamRangka?.replacements, ['untuk', 'guna']);
+});

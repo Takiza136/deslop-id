@@ -90,7 +90,7 @@ npm test
 deslop-id/
 ├── SKILL.md                  # Inti Agent Skill (YAML frontmatter + aturan 3 mode + workflow 2-pass)
 ├── rules/
-│   └── patterns.json         # Kamus 42 pola AI slop Bahasa Indonesia (dipakai CLI & Web)
+│   └── patterns.json         # Kamus 54 pola AI slop Bahasa Indonesia (dipakai CLI & Web)
 ├── lib/
 │   └── detector.mjs          # Core engine zero-dependency (Node.js & Browser)
 ├── scripts/

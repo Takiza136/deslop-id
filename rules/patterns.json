@@ -99,6 +99,26 @@
       "suggestion": "Langsung jelaskan isi atau manfaat inti tanpa mengumumkan 'dalam artikel ini'."
     },
     {
+      "id": "open-seiring-berjalannya-waktu",
+      "category": "pembuka-klise",
+      "regex": "\\bseiring\\s+berjalannya\\s+waktu\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Pembuka klise ('over time') yang terlalu umum tanpa rentang waktu jelas.",
+      "suggestion": "Sebutkan periode atau tahapan konkret (mis. 'selama lima tahun terakhir') atau hapus saja.",
+      "replacements": ["lama-kelamaan", "secara bertahap"]
+    },
+    {
+      "id": "open-tidak-hanya-itu",
+      "category": "pembuka-klise",
+      "regex": "\\b(tidak|tak)\\s+hanya\\s+itu(\\s+saja)?\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Transisi antar-paragraf klise khas AI ('Not only that,') yang sering diulang.",
+      "suggestion": "Sambungkan ide langsung lewat isi kalimat atau gunakan 'Selain itu'.",
+      "replacements": ["selain itu"]
+    },
+    {
       "id": "buzz-krusial",
       "category": "buzzword-ai",
       "regex": "\\b(sangat\\s+)?krusial\\b",
@@ -193,6 +213,35 @@
       "modes": ["akademik", "artikel", "santai"],
       "reason": "Pasangan klise AI yang terlalu sering dipakai sebagai kalimat aman.",
       "suggestion": "Langsung sebutkan satu hambatan nyata dan satu manfaat konkretnya."
+    },
+    {
+      "id": "buzz-tak-kalah-penting",
+      "category": "buzzword-ai",
+      "regex": "\\b(yang\\s+)?(tidak|tak)\\s+kalah\\s+penting(nya)?\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Frasa penekanan klise ('equally important') yang sering diulang LLM di daftar poin.",
+      "suggestion": "Langsung sebutkan poinnya tanpa label 'tak kalah penting'.",
+      "replacements": ["juga penting", "selain itu"]
+    },
+    {
+      "id": "buzz-menjadi-sorotan",
+      "category": "buzzword-ai",
+      "regex": "\\b(menjadi|tengah\\s+menjadi)\\s+(sorotan\\s+utama|perhatian\\s+utama|pusat\\s+perhatian)\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Gaya dramatisasi generik yang sering dipakai AI untuk membuka topik.",
+      "suggestion": "Jelaskan alasan konkret mengapa topik tersebut relevan.",
+      "replacements": ["banyak dibahas", "sering digunakan"]
+    },
+    {
+      "id": "buzz-sinergi-ekosistem",
+      "category": "buzzword-ai",
+      "regex": "\\b(sinergi\\s+yang\\s+(kuat|erat|harmonis)|ekosistem\\s+yang\\s+(dinamis|kokoh|berkelanjutan))\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Frasa korporat bombastis khas LLM yang tidak memberi informasi spesifik.",
+      "suggestion": "Jelaskan bentuk kerja sama atau komponen sistem yang dimaksud secara nyata."
     },
     {
       "id": "trans-bukan-hanya-tetapi-juga",
@@ -299,6 +348,43 @@
       "replacements": ["kamu", "kalian"]
     },
     {
+      "id": "trans-pada-dasarnya",
+      "category": "terjemahan-kaku",
+      "regex": "\\b(pada\\s+dasarnya|sejatinya)\\b",
+      "severity": "low",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Sering menjadi terjemahan langsung dari 'Basically' / 'Essentially' sebagai pengisi awal kalimat.",
+      "suggestion": "Hapus pengantar ini dan langsung tulis inti pernyataan.",
+      "replacements": ["intinya"]
+    },
+    {
+      "id": "trans-perlu-diketahui",
+      "category": "terjemahan-kaku",
+      "regex": "\\b(perlu\\s+(diketahui|dipahami|diingat|digarisbawahi)|patut\\s+dicatat)\\s+bahwa\\b",
+      "severity": "high",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Variasi terjemahan langsung dari 'It is worth noting that...' yang menunda inti kalimat.",
+      "suggestion": "Buang frasa pengantar ini dan tulis langsung informasinya."
+    },
+    {
+      "id": "trans-dapat-dikatakan",
+      "category": "terjemahan-kaku",
+      "regex": "\\b(dapat|bisa)\\s+(dikatakan|dibilang)\\s+bahwa\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel", "santai"],
+      "reason": "Ungkapan pelunak (hedging) terjemahan dari 'It can be said that...' yang melemahkan ketegasan kalimat.",
+      "suggestion": "Hapus frasa ini dan nyatakan argumennya secara langsung."
+    },
+    {
+      "id": "trans-fakta-bahwa",
+      "category": "terjemahan-kaku",
+      "regex": "\\b(disebabkan\\s+oleh\\s+fakta\\s+bahwa|mengingat\\s+fakta\\s+bahwa|terlepas\\s+dari\\s+fakta\\s+bahwa)\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel"],
+      "reason": "Terjemahan harfiah dari 'due to / given / despite the fact that' yang bertele-tele.",
+      "suggestion": "Ringkas menjadi 'karena', 'mengingat', atau 'meskipun'."
+    },
+    {
       "id": "struct-rule-of-three-adj",
       "category": "struktur-robotik",
       "regex": "\\b(cepat|mudah|efisien|efektif|andal|aman|akurat|praktis|modern|inovatif|fleksibel|skalabel|terjangkau|intuitif|responsif|optimal),\\s+(cepat|mudah|efisien|efektif|andal|aman|akurat|praktis|modern|inovatif|fleksibel|skalabel|terjangkau|intuitif|responsif|optimal),?\\s+dan\\s+(cepat|mudah|efisien|efektif|andal|aman|akurat|praktis|modern|inovatif|fleksibel|skalabel|terjangkau|intuitif|responsif|optimal)\\b",
@@ -372,6 +458,15 @@
       "suggestion": "Hapus kalimat penutup percakapan ini dari dokumen akademik."
     },
     {
+      "id": "close-demikianlah-penutup",
+      "category": "penutup-klise",
+      "regex": "\\b(demikianlah\\s+(pembahasan|ulasan|penjelasan)|itulah\\s+(tadi\\s+)?(beberapa|penjelasan|ulasan))\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel"],
+      "reason": "Kalimat penutup bergaya makalah template/blog AI yang tidak menambah informasi baru.",
+      "suggestion": "Akhiri langsung pada temuan terakhir atau implikasi konkretnya."
+    },
+    {
       "id": "acad-klaim-tanpa-sitasi",
       "category": "slop-akademik",
       "regex": "\\b(banyak\\s+penelitian|berbagai\\s+studi|para\\s+ahli|banyak\\s+pihak)\\s+(telah\\s+)?(membuktikan|menunjukkan|sepakat|mengakui|menyatakan)\\s+bahwa\\b",
@@ -425,6 +520,25 @@
       "modes": ["akademik"],
       "reason": "Dalam tulisan ilmiah, kata 'signifikan' semestinya merujuk pada uji statistik atau disertai besaran angka.",
       "suggestion": "Sertakan angka/nilai p-value (mis. 'meningkat 14,2%, p < 0,05'), atau gunakan kata 'besar'/'nyata' jika kualitatif."
+    },
+    {
+      "id": "acad-berbagai-macam",
+      "category": "slop-akademik",
+      "regex": "\\b(berbagai\\s+macam|banyak\\s+sekali\\s+macam|bermacam-macam\\s+jenis)\\b",
+      "severity": "low",
+      "modes": ["akademik", "artikel"],
+      "reason": "Pleonasme ringan; kata 'berbagai' sudah bermakna banyak jenis.",
+      "suggestion": "Ringkas menjadi 'berbagai' atau 'beragam'.",
+      "replacements": ["berbagai", "beragam"]
+    },
+    {
+      "id": "acad-dalam-rangka-untuk",
+      "category": "slop-akademik",
+      "regex": "\\b(dalam\\s+rangka\\s+untuk|guna\\s+untuk|bertujuan\\s+untuk\\s+dapat)\\b",
+      "severity": "medium",
+      "modes": ["akademik", "artikel"],
+      "reason": "Pemborosan preposisi yang sering muncul pada naskah akademik hasil generate AI.",
+      "suggestion": "Ringkas menjadi 'untuk', 'guna', atau 'bertujuan untuk'."
     }
   ]
 }
