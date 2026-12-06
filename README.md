@@ -10,10 +10,10 @@
 
 Sebagian besar *skill* pembersih tulisan AI di GitHub fokus pada pola bahasa Inggris (*"delve"*, *"tapestry"*, *"pivotal"*). Padahal ciri khas tulisan AI **Bahasa Indonesia** punya pola tersendiri — mulai dari pembuka *"Di era digital saat ini..."*, pola terjemahan *"Bukan hanya X, tetapi juga Y"*, *buzzword* berulang (*krusial*, *komprehensif*, *holistik*), hingga klaim akademik tanpa sitasi.
 
-`deslop-id` menyatukan tiga bentuk dalam satu repositori ringan dengan **satu sumber aturan (`rules/patterns.json`)**:
+`deslop-id` menyatukan tiga bentuk dalam satu repositori ringan dengan **satu sumber aturan (`rules/patterns.json` — 54 pola dalam 6 kategori)**:
 1. **`SKILL.md`** — Agent Skill siap pakai untuk Antigravity, Claude Code, Cursor, dan Codex.
 2. **`scripts/check-slop.mjs`** — Detektor CLI deterministik (Node.js murni, **0 external dependency**).
-3. **Web Playground** — Antarmuka *Editorial Minimalis* (siap deploy ke Vercel, 100% *client-side*, tanpa API key) dengan sorotan frasa *inline* dan tombol **Salin Prompt Pembersih** untuk pengguna ChatGPT/Gemini/Claude web.
+3. **Web Playground (`v1.0`)** — Antarmuka minimalis (100% *client-side*, tanpa API key, *Light/Dark mode*) lengkap dengan sorotan frasa *inline*, **Popover + Quick Replace 1-klik**, **Undo (`Ctrl+Z`)**, **Auto-save draft**, **Unggah / Unduh `.md`**, dan tombol **Salin Prompt Pembersih** untuk pengguna ChatGPT/Gemini/Claude web.
 
 ---
 

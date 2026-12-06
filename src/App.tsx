@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Undo2 } from 'lucide-react';
+import { Check, Download, Undo2 } from 'lucide-react';
 import rulesetJson from '../rules/patterns.json';
 import { analyzeText, getScoreLabel } from '../lib/detector.mjs';
 import type { AnalysisResult, DocMode, LintIssue, Ruleset } from './types';
@@ -9,6 +9,31 @@ import { HighlightPreview } from './components/HighlightPreview';
 import { AuditPanel } from './components/AuditPanel';
 
 const ruleset = rulesetJson as Ruleset;
+const DRAFT_TEXT_KEY = 'deslop-draft-text';
+const DRAFT_MODE_KEY = 'deslop-draft-mode';
+const VALID_DOC_MODES: DocMode[] = ['akademik', 'artikel', 'santai'];
+
+function loadSavedMode(): DocMode {
+  if (typeof window === 'undefined') return 'akademik';
+  try {
+    const saved = localStorage.getItem(DRAFT_MODE_KEY) as DocMode | null;
+    if (saved && VALID_DOC_MODES.includes(saved)) return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'akademik';
+}
+
+function loadSavedText(fallbackMode: DocMode): string {
+  if (typeof window === 'undefined') return getModeMeta(fallbackMode).beforeSample;
+  try {
+    const saved = localStorage.getItem(DRAFT_TEXT_KEY);
+    if (saved !== null) return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return getModeMeta(fallbackMode).beforeSample;
+}
 
 const SEVERITY_WEIGHT: Record<LintIssue['severity'], number> = {
   high: 10,
@@ -45,14 +70,15 @@ function removePhraseCleanly(source: string, start: number, end: number): string
 }
 
 export function App() {
-  const [mode, setMode] = useState<DocMode>('akademik');
-  const [text, setText] = useState<string>(() => getModeMeta('akademik').beforeSample);
+  const [mode, setMode] = useState<DocMode>(() => loadSavedMode());
+  const [text, setText] = useState<string>(() => loadSavedText(loadSavedMode()));
   const [viewTab, setViewTab] = useState<'highlight' | 'edit'>('highlight');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [activeIssueIndex, setActiveIssueIndex] = useState<number | null>(null);
   const [ignoredKeys, setIgnoredKeys] = useState<string[]>([]);
   const [history, setHistory] = useState<string[]>([]);
   const [copiedText, setCopiedText] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
   );
@@ -67,6 +93,16 @@ export function App() {
       // Ignore storage errors
     }
   }, [isDark]);
+
+  // Auto-save draft teks & mode ke localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(DRAFT_MODE_KEY, mode);
+      localStorage.setItem(DRAFT_TEXT_KEY, text);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [mode, text]);
 
   const rawResult = useMemo(() => analyzeText(text, ruleset, { mode }), [text, mode]);
 
@@ -147,6 +183,22 @@ export function App() {
     }
   };
 
+  const handleDownloadMarkdown = () => {
+    if (!text.trim()) return;
+    const baseName = uploadedFileName
+      ? `${uploadedFileName.replace(/\.(md|txt)$/i, '')}-clean.md`
+      : `deslop-id-${mode}.md`;
+    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = baseName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
   const handleModeChange = (nextMode: DocMode) => {
     const prevMeta = getModeMeta(mode);
     const nextMeta = getModeMeta(nextMode);
@@ -172,6 +224,7 @@ export function App() {
       if (typeof reader.result === 'string') {
         if (text.trim()) pushHistory(text);
         setText(reader.result);
+        setUploadedFileName(file.name);
         setSelectedCategory(null);
         setActiveIssueIndex(null);
         setIgnoredKeys([]);
@@ -277,9 +330,20 @@ export function App() {
             </button>
             <button
               type="button"
+              onClick={handleDownloadMarkdown}
+              disabled={!text.trim()}
+              title="Unduh hasil suntingan sebagai file Markdown (.md)"
+              className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Unduh .md</span>
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 if (text !== currentModeMeta.beforeSample && text.trim()) pushHistory(text);
                 setText(currentModeMeta.beforeSample);
+                setUploadedFileName(null);
                 setSelectedCategory(null);
                 setActiveIssueIndex(null);
                 setIgnoredKeys([]);
@@ -293,6 +357,7 @@ export function App() {
               onClick={() => {
                 if (text !== currentModeMeta.afterSample && text.trim()) pushHistory(text);
                 setText(currentModeMeta.afterSample);
+                setUploadedFileName(null);
                 setSelectedCategory(null);
                 setActiveIssueIndex(null);
                 setIgnoredKeys([]);
@@ -320,6 +385,7 @@ export function App() {
               onClick={() => {
                 if (text.trim()) pushHistory(text);
                 setText('');
+                setUploadedFileName(null);
                 setViewTab('edit');
                 setSelectedCategory(null);
                 setActiveIssueIndex(null);
@@ -340,6 +406,7 @@ export function App() {
               <div>
                 <p className="text-[12px] text-neutral-400 dark:text-neutral-500">
                   Mode {currentModeMeta.label}
+                  {uploadedFileName ? ` · ${uploadedFileName}` : ''} · Tersimpan otomatis
                 </p>
                 <p className="mt-0.5 text-[14px] text-neutral-600 dark:text-neutral-400">
                   {currentModeMeta.description}
